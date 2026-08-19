@@ -1,1 +1,115 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>PureScan — Supplement Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PRODUCT INTELLIGENCE</p>
+        <h1>Pure<span>Scan</span></h1>
+      </div>
+      <button class="icon-btn" id="clearBtn" aria-label="Clear current product" title="Clear">↺</button>
+    </header>
 
+    <section class="hero">
+      <p class="hero-kicker">Scan before you buy</p>
+      <h2>Know what’s really in the scoop.</h2>
+      <p class="hero-copy">Instantly evaluate clinical dosing, ingredient purity, and label transparency.</p>
+    </section>
+
+    <section class="scan-card" aria-labelledby="scanTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FAST LOOKUP</p>
+          <h3 id="scanTitle">Scan a UPC</h3>
+        </div>
+        <span class="latency" id="latencyBadge">Ready</span>
+      </div>
+
+      <form id="scanForm" class="scan-form">
+        <label for="upcInput">Product barcode</label>
+        <div class="input-row">
+          <input id="upcInput" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Enter UPC / EAN" aria-describedby="inputHelp">
+          <button class="scan-button" type="submit">Analyze</button>
+        </div>
+        <p id="inputHelp" class="help-text">Demo data works offline. Live lookups use Open Food Facts.</p>
+      </form>
+
+      <div class="demo-row">
+        <span>Try a demo:</span>
+        <button class="demo-chip" data-demo="850001234567">Clean Creatine</button>
+        <button class="demo-chip" data-demo="850009876543">Energy Blend</button>
+        <button class="demo-chip" data-demo="038100123456">Protein Powder</button>
+      </div>
+    </section>
+
+    <section id="status" class="status" role="status" aria-live="polite"></section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="product-head">
+        <div>
+          <p class="eyebrow" id="productCategory">PRODUCT</p>
+          <h2 id="productName">—</h2>
+          <p id="productMeta" class="muted">—</p>
+        </div>
+        <div id="scoreRing" class="score-ring" aria-label="Product score">
+          <div><strong id="overallScore">0</strong><span>/100</span></div>
+        </div>
+      </div>
+
+      <div class="score-grid">
+        <article class="score-card">
+          <div class="score-label"><span>Clinical Dosage</span><strong id="doseScore">0</strong></div>
+          <div class="progress"><span id="doseBar"></span></div>
+          <p>Checks whether key actives reach commonly studied effective ranges.</p>
+        </article>
+        <article class="score-card">
+          <div class="score-label"><span>Ingredient Purity</span><strong id="purityScore">0</strong></div>
+          <div class="progress"><span id="purityBar"></span></div>
+          <p>Flags artificial colors, sweeteners, questionable additives, and contaminants when known.</p>
+        </article>
+        <article class="score-card">
+          <div class="score-label"><span>Label Transparency</span><strong id="transparencyScore">0</strong></div>
+          <div class="progress"><span id="transparencyBar"></span></div>
+          <p>Rewards full quantities and penalizes proprietary or undisclosed blends.</p>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Ingredient breakdown</h3>
+          <span id="ingredientCount" class="pill">0 ingredients</span>
+        </div>
+        <div id="ingredientList" class="ingredient-list"></div>
+        <div id="blendWarning" class="warning hidden"></div>
+      </div>
+
+      <div id="alternativePanel" class="alternative hidden">
+        <div class="alternative-icon">✓</div>
+        <div class="alternative-copy">
+          <p class="eyebrow">CLEANER ALTERNATIVE</p>
+          <h3 id="alternativeName">—</h3>
+          <p id="alternativeReason">—</p>
+        </div>
+        <button id="alternativeBtn" class="secondary-btn">View</button>
+      </div>
+
+      <details class="methodology">
+        <summary>How the score works</summary>
+        <p>PureScan is a decision-support prototype, not medical advice. Clinical scoring uses simplified evidence-informed thresholds for selected common actives. Ingredient purity and label transparency reflect the available label data; a missing result is not proof that a contaminant is absent.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>PureScan prototype</span>
+      <span>Client-side • No account required</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+
+
+</body></html>
