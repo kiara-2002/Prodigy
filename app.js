@@ -3,7 +3,9 @@
    - Open Food Facts is used for live UPC/EAN lookups.
    - Results are cached in localStorage for fast repeat scans.
 */
-
+<!DOCTYPE html>
+<html lang="en">
+...
 const CACHE_KEY = "purescan-cache-v1";
 const CACHE_TTL = 1000 * 60 * 60 * 24 * 7;
 
